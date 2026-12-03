@@ -1,0 +1,617 @@
+/* =========================================================
+   GOKBORU: THE POWER — Ottoman Historical Tower Defense
+   Theme: Royal Blue & Antique Gold
+   ========================================================= */
+
+:root {
+    --royal-blue-dark: #071429;
+    --royal-blue: #0e2447;
+    --royal-blue-light: #163668;
+    --gold-primary: #d4af37;
+    --gold-bright: #f2d06b;
+    --gold-dark: #9c7a1c;
+    --crimson: #b83232;
+    --emerald: #2ea06b;
+    --ivory: #f8f2e4;
+    --muted: #b8c4d9;
+    --border-gold: rgba(212, 175, 55, 0.45);
+    --shadow-deep: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Georgia", "Times New Roman", serif;
+    background: radial-gradient(circle at top, var(--royal-blue-light) 0%, var(--royal-blue) 45%, var(--royal-blue-dark) 100%);
+    color: var(--ivory);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+/* Screens */
+.screen {
+    display: none;
+    width: 100%;
+    min-height: 100vh;
+}
+
+.screen.active {
+    display: flex;
+    flex-direction: column;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* =========================================================
+   Main Menu
+   ========================================================= */
+#main-menu {
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background-image:
+        radial-gradient(circle at 20% 20%, rgba(212, 175, 55, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 80% 80%, rgba(212, 175, 55, 0.1) 0%, transparent 45%);
+}
+
+.menu-card {
+    background: linear-gradient(165deg, rgba(22, 54, 104, 0.96), rgba(7, 20, 41, 0.98));
+    border: 2px solid var(--gold-primary);
+    border-radius: 16px;
+    padding: 40px 36px;
+    max-width: 520px;
+    width: 100%;
+    text-align: center;
+    box-shadow: var(--shadow-deep), inset 0 0 24px rgba(212, 175, 55, 0.12);
+}
+
+.ottoman-crest {
+    font-size: 3rem;
+    color: var(--gold-bright);
+    text-shadow: 0 0 16px rgba(242, 208, 107, 0.45);
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.22em;
+    color: var(--gold-primary);
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.game-title {
+    font-size: clamp(1.9rem, 5vw, 2.7rem);
+    color: var(--gold-bright);
+    letter-spacing: 0.06em;
+    text-shadow: 0 3px 10px rgba(0, 0, 0, 0.6);
+    margin-bottom: 14px;
+}
+
+.tagline {
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.5;
+    margin-bottom: 28px;
+}
+
+.menu-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Buttons */
+.btn {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.14s ease, background-color 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+    border: 1.5px solid transparent;
+}
+
+.btn:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+.btn:disabled {
+    opacity: 0.48;
+    cursor: not-allowed;
+}
+
+.btn-sm {
+    padding: 7px 12px;
+    font-size: 0.85rem;
+}
+
+.btn-gold {
+    background: linear-gradient(180deg, var(--gold-bright) 0%, var(--gold-primary) 100%);
+    color: #161003;
+    border-color: #fff2b2;
+    box-shadow: 0 4px 12px rgba(212, 175, 55, 0.28);
+}
+
+.btn-gold:hover:not(:disabled) {
+    background: linear-gradient(180deg, #fae08c 0%, #dfb83e 100%);
+    box-shadow: 0 6px 16px rgba(242, 208, 107, 0.42);
+}
+
+.btn-outline {
+    background: rgba(14, 36, 71, 0.7);
+    color: var(--ivory);
+    border-color: var(--border-gold);
+}
+
+.btn-outline:hover:not(:disabled) {
+    background: rgba(212, 175, 55, 0.16);
+    border-color: var(--gold-bright);
+}
+
+/* =========================================================
+   Modals (How to Play & Victory/Defeat)
+   ========================================================= */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(4, 10, 22, 0.82);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 100;
+}
+
+.modal-card {
+    background: linear-gradient(170deg, #132d59, #091830);
+    border: 2px solid var(--gold-primary);
+    border-radius: 14px;
+    padding: 28px 26px;
+    max-width: 520px;
+    width: 100%;
+    box-shadow: var(--shadow-deep);
+}
+
+.modal-card h2 {
+    color: var(--gold-bright);
+    font-size: 1.7rem;
+    margin-bottom: 16px;
+    text-align: center;
+}
+
+.instructions-list {
+    padding-left: 22px;
+    margin-bottom: 18px;
+    line-height: 1.65;
+    color: var(--ivory);
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.95rem;
+}
+
+.instructions-list li {
+    margin-bottom: 6px;
+}
+
+.tower-guide {
+    background: rgba(7, 20, 41, 0.65);
+    border: 1px solid var(--border-gold);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.86rem;
+}
+
+.guide-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.guide-name {
+    color: var(--gold-bright);
+    font-weight: 700;
+}
+
+.guide-desc {
+    color: var(--muted);
+}
+
+.modal-card .btn-gold {
+    width: 100%;
+}
+
+.endgame-card {
+    text-align: center;
+}
+
+.endgame-card p {
+    color: var(--muted);
+    margin-bottom: 18px;
+    line-height: 1.5;
+}
+
+.endgame-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    background: rgba(7, 20, 41, 0.7);
+    border: 1px solid var(--border-gold);
+    border-radius: 10px;
+    padding: 14px 10px;
+    margin-bottom: 22px;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.88rem;
+}
+
+.endgame-stats strong {
+    display: block;
+    font-size: 1.2rem;
+    color: var(--gold-bright);
+    margin-top: 4px;
+}
+
+/* =========================================================
+   Game Screen & HUD
+   ========================================================= */
+#game-screen {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 12px 16px;
+    gap: 12px;
+}
+
+.hud-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(8, 22, 46, 0.92);
+    border: 1.5px solid var(--border-gold);
+    border-radius: 12px;
+    padding: 10px 14px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.hud-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.hud-crest {
+    color: var(--gold-bright);
+    font-size: 1.3rem;
+}
+
+.hud-title {
+    font-weight: 700;
+    color: var(--gold-bright);
+    letter-spacing: 0.05em;
+    font-size: 1rem;
+}
+
+.hud-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.stat-pill {
+    background: rgba(16, 42, 84, 0.85);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 8px;
+    padding: 5px 11px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.86rem;
+}
+
+.stat-label {
+    color: var(--muted);
+}
+
+.stat-value {
+    font-weight: 800;
+    color: var(--ivory);
+}
+
+.gold-text {
+    color: var(--gold-bright);
+}
+
+.health-text {
+    color: #ff7b7b;
+}
+
+.hud-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+/* =========================================================
+   Battlefield & Upgrade Panel
+   ========================================================= */
+.battlefield-wrapper {
+    position: relative;
+    display: flex;
+    gap: 12px;
+    align-items: stretch;
+    justify-content: center;
+}
+
+.canvas-container {
+    position: relative;
+    flex: 1;
+    max-width: 900px;
+    border: 2px solid var(--gold-primary);
+    border-radius: 12px;
+    overflow: hidden;
+    background: #172f1e;
+    box-shadow: var(--shadow-deep);
+}
+
+#game-canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 900 / 500;
+    cursor: crosshair;
+    touch-action: manipulation;
+}
+
+.status-banner {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(7, 20, 41, 0.9);
+    border: 1.5px solid var(--gold-bright);
+    color: var(--gold-bright);
+    padding: 7px 16px;
+    border-radius: 999px;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.86rem;
+    font-weight: 700;
+    pointer-events: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+    z-index: 5;
+}
+
+/* Upgrade Panel */
+.upgrade-panel {
+    width: 215px;
+    background: rgba(8, 22, 46, 0.95);
+    border: 1.5px solid var(--gold-primary);
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    font-family: system-ui, -apple-system, sans-serif;
+    box-shadow: var(--shadow-deep);
+}
+
+.upgrade-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border-gold);
+    padding-bottom: 8px;
+}
+
+.upgrade-header h3 {
+    font-family: Georgia, serif;
+    color: var(--gold-bright);
+    font-size: 1.05rem;
+}
+
+.level-badge {
+    background: var(--gold-primary);
+    color: #161003;
+    font-weight: 800;
+    font-size: 0.75rem;
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+
+.upgrade-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.88rem;
+    color: var(--muted);
+}
+
+.upgrade-stats strong {
+    color: var(--ivory);
+}
+
+.upgrade-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* =========================================================
+   Bottom Tower Selection Bar
+   ========================================================= */
+.tower-bar {
+    background: rgba(8, 22, 46, 0.92);
+    border: 1.5px solid var(--border-gold);
+    border-radius: 12px;
+    padding: 10px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.tower-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.tower-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(16, 42, 84, 0.85);
+    border: 1.5px solid var(--border-gold);
+    border-radius: 10px;
+    padding: 8px 12px;
+    color: var(--ivory);
+    cursor: pointer;
+    text-align: left;
+    transition: transform 0.14s ease, border-color 0.16s ease, background-color 0.16s ease;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+.tower-card:hover:not(:disabled) {
+    border-color: var(--gold-bright);
+    background: rgba(26, 61, 117, 0.95);
+    transform: translateY(-2px);
+}
+
+.tower-card.selected {
+    border-color: var(--gold-bright);
+    background: rgba(212, 175, 55, 0.2);
+    box-shadow: 0 0 14px rgba(242, 208, 107, 0.3);
+}
+
+.tower-card.cannot-afford {
+    opacity: 0.52;
+}
+
+.tower-icon {
+    font-size: 1.5rem;
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(7, 20, 41, 0.75);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+}
+
+.tower-name {
+    font-weight: 800;
+    font-size: 0.94rem;
+    color: var(--gold-bright);
+}
+
+.tower-role {
+    font-size: 0.76rem;
+    color: var(--muted);
+}
+
+.tower-cost {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--ivory);
+    margin-top: 2px;
+}
+
+.selection-hint {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+/* =========================================================
+   Responsive Design (Tablet & Mobile)
+   ========================================================= */
+@media (max-width: 900px) {
+    .battlefield-wrapper {
+        flex-direction: column;
+    }
+
+    .upgrade-panel {
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    .upgrade-header {
+        border-bottom: none;
+        padding-bottom: 0;
+        gap: 10px;
+    }
+
+    .upgrade-stats {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .upgrade-actions {
+        flex-direction: row;
+    }
+}
+
+@media (max-width: 640px) {
+    #game-screen {
+        padding: 8px;
+        gap: 8px;
+    }
+
+    .hud-bar {
+        padding: 8px 10px;
+    }
+
+    .hud-brand {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .hud-stats {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .hud-controls {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .tower-cards {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .tower-card {
+        flex: 1 1 140px;
+    }
+
+    .endgame-stats {
+        grid-template-columns: 1fr;
+    }
+}

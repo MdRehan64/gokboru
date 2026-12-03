@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GOKBORU: THE POWER — Historical Tower Defense</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <!-- Main Menu Screen -->
+    <div id="main-menu" class="screen active">
+        <div class="menu-card">
+            <div class="ottoman-crest" aria-hidden="true">☪</div>
+            <p class="subtitle">OTTOMAN MEDIEVAL TOWER DEFENSE</p>
+            <h1 class="game-title">GOKBORU: THE POWER</h1>
+            <p class="tagline">Defend the Imperial Fortress against three relentless enemy waves.</p>
+
+            <div class="menu-buttons">
+                <button id="btn-start-game" class="btn btn-gold">Start Game</button>
+                <button id="btn-how-to-play" class="btn btn-outline">How to Play</button>
+                <button id="btn-menu-sound" class="btn btn-outline">Sound: ON</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- How to Play Modal -->
+    <div id="how-to-play-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="how-to-title">
+        <div class="modal-card">
+            <h2 id="how-to-title">How to Play</h2>
+            <ol class="instructions-list">
+                <li>Select a tower from the bottom command bar.</li>
+                <li>Place it on a highlighted building location on the battlefield.</li>
+                <li>Press <strong>Start Wave</strong> to begin the enemy march.</li>
+                <li>Defend your castle — do not let enemies breach the gates!</li>
+                <li>Earn coins from defeated enemies and click placed towers to upgrade them.</li>
+                <li>Complete all three waves to win!</li>
+            </ol>
+            <div class="tower-guide">
+                <div class="guide-item">
+                    <span class="guide-name">Karacahisa (80g)</span>
+                    <span class="guide-desc">Fast archer tower with balanced range and normal attack.</span>
+                </div>
+                <div class="guide-item">
+                    <span class="guide-name">Bursa (120g)</span>
+                    <span class="guide-desc">Heavy defensive tower with high single-target damage and long range.</span>
+                </div>
+                <div class="guide-item">
+                    <span class="guide-name">Iznik (160g)</span>
+                    <span class="guide-desc">Fire tower that launches blazing orbs dealing area splash damage.</span>
+                </div>
+            </div>
+            <button id="btn-close-how-to" class="btn btn-gold">Got It</button>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen">
+        <!-- Top HUD Bar -->
+        <header class="hud-bar">
+            <div class="hud-brand">
+                <span class="hud-crest" aria-hidden="true">☪</span>
+                <span class="hud-title">GOKBORU: THE POWER</span>
+            </div>
+
+            <div class="hud-stats">
+                <div class="stat-pill" title="Coins">
+                    <span class="stat-label">Coins</span>
+                    <span id="hud-coins" class="stat-value gold-text">300</span>
+                </div>
+                <div class="stat-pill" title="Castle Health">
+                    <span class="stat-label">Castle HP</span>
+                    <span id="hud-health" class="stat-value health-text">100</span>
+                </div>
+                <div class="stat-pill" title="Current Wave">
+                    <span class="stat-label">Wave</span>
+                    <span id="hud-wave" class="stat-value">0 / 3</span>
+                </div>
+                <div class="stat-pill" title="Score">
+                    <span class="stat-label">Score</span>
+                    <span id="hud-score" class="stat-value">0</span>
+                </div>
+            </div>
+
+            <div class="hud-controls">
+                <button id="btn-start-wave" class="btn btn-gold btn-sm">Start Wave 1</button>
+                <button id="btn-pause" class="btn btn-outline btn-sm">Pause</button>
+                <button id="btn-restart" class="btn btn-outline btn-sm">Restart</button>
+                <button id="btn-game-sound" class="btn btn-outline btn-sm">Sound: ON</button>
+                <button id="btn-back-menu" class="btn btn-outline btn-sm">Menu</button>
+            </div>
+        </header>
+
+        <!-- Main Battlefield Area -->
+        <main class="battlefield-wrapper">
+            <div class="canvas-container">
+                <canvas id="game-canvas" width="900" height="500"></canvas>
+                <div id="status-banner" class="status-banner hidden"></div>
+            </div>
+
+            <!-- Tower Upgrade / Info Side or Floating Panel -->
+            <aside id="upgrade-panel" class="upgrade-panel hidden">
+                <div class="upgrade-header">
+                    <h3 id="upgrade-tower-name">Tower</h3>
+                    <span id="upgrade-tower-level" class="level-badge">Lv 1</span>
+                </div>
+                <div class="upgrade-stats">
+                    <div>Damage: <strong id="up-dmg">0</strong></div>
+                    <div>Range: <strong id="up-rng">0</strong></div>
+                    <div>Speed: <strong id="up-spd">0</strong>/s</div>
+                    <div id="up-special-row" class="hidden">Splash: <strong id="up-splash">0</strong>px</div>
+                </div>
+                <div class="upgrade-actions">
+                    <button id="btn-upgrade-tower" class="btn btn-gold btn-sm">Upgrade (100g)</button>
+                    <button id="btn-close-upgrade" class="btn btn-outline btn-sm">Close</button>
+                </div>
+            </aside>
+        </main>
+
+        <!-- Bottom Tower Selection Bar -->
+        <footer class="tower-bar">
+            <div class="tower-cards">
+                <button class="tower-card" data-tower="karacahisa" id="select-karacahisa">
+                    <div class="tower-icon icon-archer">🏹</div>
+                    <div class="tower-meta">
+                        <div class="tower-name">Karacahisa</div>
+                        <div class="tower-role">Archer • Normal</div>
+                        <div class="tower-cost">80 Coins</div>
+                    </div>
+                </button>
+
+                <button class="tower-card" data-tower="bursa" id="select-bursa">
+                    <div class="tower-icon icon-defense">🛡️</div>
+                    <div class="tower-meta">
+                        <div class="tower-name">Bursa</div>
+                        <div class="tower-role">Defense • High Dmg</div>
+                        <div class="tower-cost">120 Coins</div>
+                    </div>
+                </button>
+
+                <button class="tower-card" data-tower="iznik" id="select-iznik">
+                    <div class="tower-icon icon-fire">🔥</div>
+                    <div class="tower-meta">
+                        <div class="tower-name">Iznik</div>
+                        <div class="tower-role">Fire • Area Dmg</div>
+                        <div class="tower-cost">160 Coins</div>
+                    </div>
+                </button>
+            </div>
+
+            <div class="selection-hint">
+                <span id="hint-text">Select a tower and click a golden build pad on the map.</span>
+                <button id="btn-cancel-select" class="btn btn-outline btn-sm hidden">Cancel</button>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Victory / Defeat Overlay Modal -->
+    <div id="endgame-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="endgame-title">
+        <div class="modal-card endgame-card">
+            <div id="endgame-crest" class="ottoman-crest" aria-hidden="true">👑</div>
+            <h2 id="endgame-title">Victory!</h2>
+            <p id="endgame-message">You defended the fortress and defeated all three waves!</p>
+            <div class="endgame-stats">
+                <div>Final Score: <strong id="endgame-score">0</strong></div>
+                <div>Castle HP: <strong id="endgame-health">0</strong></div>
+                <div>Remaining Coins: <strong id="endgame-coins">0</strong></div>
+            </div>
+            <div class="menu-buttons">
+                <button id="btn-play-again" class="btn btn-gold">Restart Game</button>
+                <button id="btn-endgame-menu" class="btn btn-outline">Main Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
